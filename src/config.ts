@@ -1,13 +1,16 @@
-/** Same Auth0 tenant / API audience as Tools + ytube-download desktop. */
+import authConfig from '../auth.config.json'
+
+/** Same Auth0 tenant / API audience as Tools + ytube-download desktop.
+ *  Values: auth.config.json (also read by src-tauri/build.rs). */
 export const AUTH0_DOMAIN =
   (import.meta.env.VITE_AUTH0_DOMAIN as string | undefined)?.trim() ||
-  'dev-tvq4tbikhbet8orb.us.auth0.com'
+  authConfig.domain
 export const AUTH0_CLIENT_ID =
   (import.meta.env.VITE_AUTH0_CLIENT_ID as string | undefined)?.trim() ||
-  'YX6isR6f4VdTViqA7tcVxlKUeWyk4ITY'
+  authConfig.clientId
 export const AUTH0_AUDIENCE =
   (import.meta.env.VITE_AUTH0_AUDIENCE as string | undefined)?.trim() ||
-  'https://api.ai-forall.org'
+  authConfig.audience
 /** Tools API — profile source of truth (same-origin proxy in Vite local preview). */
 const TOOLS_API_DEFAULT = 'https://api.tools.ai-forall.org'
 function resolveToolsApiBase(): string {

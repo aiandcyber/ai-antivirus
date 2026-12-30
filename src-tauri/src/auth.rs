@@ -9,9 +9,10 @@ use std::sync::Mutex;
 use std::time::Duration;
 use url::form_urlencoded;
 
-const DOMAIN: &str = "dev-tvq4tbikhbet8orb.us.auth0.com";
-const CLIENT_ID: &str = "YX6isR6f4VdTViqA7tcVxlKUeWyk4ITY";
-const AUDIENCE: &str = "https://api.ai-forall.org";
+// Set by build.rs from auth.config.json.
+const DOMAIN: &str = env!("AUTH0_DOMAIN");
+const CLIENT_ID: &str = env!("AUTH0_CLIENT_ID");
+const AUDIENCE: &str = env!("AUTH0_AUDIENCE");
 const LOOPBACK_PORTS: &[u16] = &[54821, 54822, 54823];
 const HELP_URL: &str = "https://tools.ai-forall.org/help/known-issues";
 const APP_DATA_DIR: &str = "ai-antivirus";
